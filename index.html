@@ -36,6 +36,25 @@ h3{font-size:18px;margin:0 0 2px}.sub{margin:0 0 12px;color:var(--ink2);font-siz
 details summary{cursor:pointer;font-weight:700}table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
 th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}td.num{text-align:right;font-variant-numeric:tabular-nums}
 .warn{border-left:3px solid var(--ink);padding:8px 12px;background:var(--track);font-size:13px;margin-top:12px}
+.dl{font-size:11.5px;color:var(--ink2);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.key2{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}@media(max-width:820px){.key2{grid-template-columns:1fr}}
+.kh{font-size:11px;letter-spacing:.14em;color:var(--ink2);margin-bottom:8px;font-weight:700}
+.facts{margin:0;padding:0;list-style:none}.facts li{border-top:1px solid var(--line);padding:9px 0;font-size:14px}.facts li:before{content:"— ";color:var(--ink2)}
+.ins{margin:0;padding:0;list-style:none;counter-reset:k}.ins li{border-top:1px solid var(--line);padding:9px 0 9px 30px;position:relative}.ins li:before{counter-increment:k;content:counter(k);position:absolute;left:0;top:8px;font-weight:800;font-size:17px}.ins b{display:block}.ins span{font-size:13px;color:var(--ink2)}
+.hr{display:grid;grid-template-columns:minmax(0,36%) 1fr 54px;gap:10px;align-items:center;padding:5px 0}.hl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--ink);text-decoration:none}.hl:hover{text-decoration:underline}.hr b{font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.ht{position:relative;height:14px;background:var(--track);border-radius:0 4px 4px 0}.ht i{display:block;height:100%;background:var(--mark);border-radius:0 4px 4px 0}.ht s{position:absolute;top:-5px;bottom:-5px;border-left:1.5px dashed var(--ink2)}
+.cols{display:grid;gap:4px;align-items:end;margin-top:4px}.cols .c{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;min-height:118px;cursor:default}.cols i{display:block;background:var(--has);border-radius:4px 4px 0 0}.cols .on i{background:var(--mark)}.cols em{font-style:normal;font-size:11.5px;font-weight:800;text-align:center;min-height:16px;white-space:nowrap}.cols small{font-size:10.5px;color:var(--ink2);text-align:center;margin-top:4px;line-height:1.3}
+.sm4{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.kfoot{font-size:12.5px;color:var(--ink2);margin:12px 0 0}.kfoot b{color:var(--ink)}
+.fx{border-top:1px solid var(--line);padding:10px 0}.fh{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:5px}.fh span{color:var(--ink2);font-size:12px;white-space:nowrap}.fh span.hi{color:var(--ink);font-weight:800}
+.fs{display:grid;grid-template-columns:58px 1fr 50px;gap:8px;align-items:center;font-size:12px;color:var(--ink2);margin-top:3px}.fs .ht{height:8px}.fs b{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.rank.sm li{padding:9px 0}.rank.sm .body a{font-size:13.5px}
+svg.line{width:100%;height:auto;display:block}.line .ax{stroke:var(--line)}.line .ln{fill:none;stroke:var(--mark);stroke-width:2}.line .pt{fill:var(--mark);stroke:var(--card);stroke-width:2}.line .hit{fill:transparent}.line text{font-size:12px;fill:var(--ink2)}.line .tl{fill:var(--ink);font-weight:800;font-size:13px}
+.tw{overflow-x:auto}
+#tip{position:fixed;display:none;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.5;padding:6px 9px;white-space:pre-line;z-index:9;max-width:260px}
+@media(max-width:600px){main{padding:16px 12px 60px}.card{padding:16px}header{padding:32px 16px 24px}h1{font-size:30px}.tiles{grid-template-columns:1fr 1fr}.tile{padding:11px}.value{font-size:22px}
+.rank li{grid-template-columns:26px 1fr}.rank li .stats,.rank li .val{grid-column:2;text-align:left;justify-content:start}.stats{grid-template-columns:repeat(3,auto);justify-content:start;text-align:left;margin-top:4px}.sm4{grid-template-columns:1fr}.hr{grid-template-columns:minmax(0,42%) 1fr 46px}}
+.top>*,.grid>*,.key2>*,.sm4>*{min-width:0}
 footer{color:var(--ink2);font-size:12px;margin-top:20px;line-height:1.7}
 </style></head><body>
 <header><div class="in"><div class="kicker">ROUNDMAG · INSTAGRAM WEEKLY</div><h1>채널 성장 주간 리뷰</h1><p>@_roundmag · 게시 후 24시간 값 기준 · 달력에서 날짜를 누르면 그 주로 이동</p></div></header>
@@ -46,28 +65,37 @@ footer{color:var(--ink2);font-size:12px;margin-top:20px;line-height:1.7}
   <section class="card wk"><div class="nav"><button id="pw">← 이전 주</button><button id="tw">이번 주</button><button id="nw">다음 주 →</button></div>
     <h2 id="wt"></h2><div class="range" id="wr"></div><div id="badges"></div><div class="tiles" id="tiles"></div><div id="warn"></div></section>
 </div>
+<section class="card" id="s-key"></section>
 <section class="card" id="s-best"></section>
+<section class="card" id="s-dist"></section>
+<div class="grid"><section class="card" id="s-dow"></section><section class="card" id="s-hook"></section></div>
+<div class="grid" style="margin-top:16px"><section class="card" id="s-trend"></section><section class="card" id="s-grow"></section></div>
+<div style="height:16px"></div>
 <section class="card" id="s-todo"></section>
 <section class="card" id="s-all"></section>
 <footer>반응 = 팔로워 1,000명 중 좋아요·댓글을 누른 수 · 광고·제작지원 표시가 있거나 협업 목록에 넣은 게시물은 순위에서 빠짐<br>
 숫자는 게시 후 약 24~43시간 값(하루 2번 14·19시 수집, 처음 보인 시각 + 24시간). 게시물은 24시간 측정이 끝난 주에 들어갑니다 · 고정 게시물·브랜드 협업은 순위에서 제외(표에는 표시) · 공개 지표만(저장·공유·도달 미포함)<br>
+캡션 첫 줄 분석은 수집되는 캡션 앞 120자 기준 · 요일·캡션 분석은 보고 있는 주 포함 최근 4주 · 숫자 요약은 자동 계산, 해석·할 일은 매주 월요일 작성<br>
 마지막 갱신 <span id="built"></span></footer>
 </main>
-<script>
-const D = {"posts":[{"url":"https://instagram.com/p/Dgez4oTI3RS","date":"2026-12-03","reel":false,"cap":"올해 전 세계 리스너들의 플레이리스트를 채운 주인공은? 🎧 스포티파이(@spotify)가 2026년 연말결산 ‘Spotify Wrapped’를 공개했습니다. 가장 눈에 띄는 주인공은 바로 배드 버니(@badbun…","pending":true,"est_ok":false,"first":"2026-12-04T00:34:53.823Z"},{"url":"https://instagram.com/p/Dgek0vOyEZd","date":"2026-12-03","reel":true,"cap":"인탁이가 해주는 스킨케어 간접 체험 🐶 피원하모니 인탁(@takkibabyy)이 이번에는 스킨케어 모델로 변신했습니다. 무대 위 모습과는 또 다른 매력을 보여주는 인탁이. 스킨케어 모델까지 이렇게 잘 어울리면 대…","likes":9,"comments":9,"views":49688,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true},{"url":"https://instagram.com/p/Dgef6QQSXTw","date":"2026-12-03","reel":true,"cap":"라운드 법카 찬스💳: 두유 미슐랭 편 탕비실에 쟁여둘 두유를 고르기 위해 대표님께 두유 5종을 먹여봤습니다😎 일하다 보면 자꾸 간식이 당기는 에디터. 단백질도 챙길 겸 두유를 사려는데, 이왕이면 회사 돈으로 사…","likes":270,"comments":11,"views":29725,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true},{"url":"https://instagram.com/p/Dgea7mGo5da","date":"2026-12-03","reel":false,"cap":"레드카펫까지 이어진 〈듄〉의 세계관 🪐 미국 로스앤젤레스에서 〈듄: 파트 3〉 월드 프리미어가 개최했습니다. 이날 배우들은 영화 속 세계관을 연상시키는 스타일링으로 레드카펫에 등장했는데요. 젠데이아(@zenday…","likes":268,"comments":2,"views":0,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true},{"url":"https://instagram.com/p/DgeE10bS93g","date":"2026-12-03","reel":false,"cap":"드디어 토스뱅크도 애플페이 됩니다! 💳 오늘(3일) 오후 1시부터 토스뱅크에서도 애플페이를 사용할 수 있습니다. 이제 토스뱅크 체크카드를 아이폰에 등록하면 실물 카드 없이도 결제할 수 있는데요. 특히 해외여행을…","likes":430,"comments":6,"views":0,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true},{"url":"https://instagram.com/p/DgeFW6zo9dZ","date":"2026-12-03","reel":false,"cap":"CL부터 우즈까지, 셀럽들의 오사카 피자 방앗간🍕 MAMA 오사카 일정이 끝난 뒤 씨엘부터 우즈, 타잔까지 발걸음을 옮긴 이곳은? 바로 일본 그래픽 아티스트 베르디(@verdy)가 오사카에 오픈한 ‘헨리스 피자(…","likes":293,"comments":2,"views":0,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true},{"url":"https://instagram.com/p/Dgd5MgnI3is","date":"2026-12-03","reel":false,"cap":"저스틴 비버의 브랜드 스카이락(@skylrk)이 오는 6일(일) 첫 오디오 컬렉션을 출시합니다. 돔 형태의 스피커부터 LED 유선 이어폰, 자석 보조배터리, 충전 케이블까지 총 6종을 선보이는데요. 그중 눈여겨볼…","likes":297,"comments":2,"views":0,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true},{"url":"https://instagram.com/p/DgcQTEKo2oA","date":"2026-12-02","reel":false,"cap":"크리스마스까지 영화 도장 깨기 시작🎅🏼 왓챠(@watcha_kr)가 크리스마스를 맞아 영화 어드벤트 캘린더를 공개했습니다. 12월의 하루를 영화 한 편으로 채울 수 있도록 두 가지 테마의 캘린더를 준비했는데요.…","likes":257,"comments":3,"views":0,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true},{"url":"https://instagram.com/p/DgcJY34I_87","date":"2026-12-02","reel":false,"cap":"올해 세계에서 가장 핫한 바, 레오네(@barleonehk)에 에디터가 직접 다녀왔습니다. 🍸 홍콩에 위치한 바 레오네는 ‘The World’s 50 Best Bars 2026’에서 2년 연속 세계 1위에 오른…","likes":252,"comments":3,"views":0,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true},{"url":"https://instagram.com/p/Dgb8Lu8oy37","date":"2026-12-02","reel":false,"cap":"팬톤(@pantone)이 2027년 올해의 컬러로 ‘아쿠아 스플래시(Aqua Splash, PANTONE 14-4812)’를 선정했습니다. 푸른색의 청량함과 녹색의 생기를 동시에 담은 청록빛 컬러로, 자유와 변화,…","likes":302,"comments":3,"views":0,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true}],"followers":{"2026-12-03":101312,"2026-12-04":101124},"notes":{"2026-11-30":{"why":{"https://instagram.com/p/DgeE10bS93g":"생활 밀착 소식 + 당일 발행(오늘 1시부터)","https://instagram.com/p/Dgb8Lu8oy37":"연말 이슈지만 다른 매체도 동시 다룸(가설)","https://instagram.com/p/Dgd5MgnI3is":"셀럽 브랜드 신제품, 평균 수준","https://instagram.com/p/DgeFW6zo9dZ":"셀럽 다수 언급, 평균 수준","https://instagram.com/p/Dgef6QQSXTw":"댓글 11개 = 이번 주 최다, 대화형 소재","https://instagram.com/p/Dgea7mGo5da":"해외 행사, 평균 수준","https://instagram.com/p/DgcQTEKo2oA":"시즌 이벤트 소개, 평균 수준","https://instagram.com/p/DgcJY34I_87":"에디터 방문기, 측정 1일 차","https://instagram.com/p/Dgek0vOyEZd":"조회 4.9만인데 좋아요 9 → 좋아요 숨김 가능성, 조회수로 판단 필요"},"todos":[{"tag":"더 할 것","t":"생활 밀착 뉴스(결제·앱 업데이트) 당일 발행","r":"토스뱅크 애플페이 — 반응 1위, 피드 중 댓글 최다"},{"tag":"확산 키우기","t":"오리지널 릴스(라운드 법카 찬스) 주 2회 고정","r":"두유 편 조회 3만(이번 주 릴스 최고) · 댓글 11개(이번 주 최다)"},{"tag":"실험","t":"해외 셀럽·행사 소식은 첫 줄에 한국 연결고리","r":"듄 프리미어·스카이락 등 해외 소식은 반응 보통 이하(가설)"}]}},"brand":["https://instagram.com/p/Dgek0vOyEZd"],"start":"2026-12-03","built":"2026-12-04T02:18:17.127Z"};
+<script>const D = {"posts":[{"url":"https://instagram.com/p/Dgez4oTI3RS","date":"2026-12-03","reel":false,"cap":"올해 전 세계 리스너들의 플레이리스트를 채운 주인공은? 🎧 스포티파이(@spotify)가 2026년 연말결산 ‘Spotify Wrapped’를 공개했습니다. 가장 눈에 띄는 주인공은 바로 배드 버니(@badbun…","pending":true,"est_ok":false,"first":"2026-12-04T00:34:53.823Z"},{"url":"https://instagram.com/p/Dgek0vOyEZd","date":"2026-12-03","reel":true,"cap":"인탁이가 해주는 스킨케어 간접 체험 🐶 피원하모니 인탁(@takkibabyy)이 이번에는 스킨케어 모델로 변신했습니다. 무대 위 모습과는 또 다른 매력을 보여주는 인탁이. 스킨케어 모델까지 이렇게 잘 어울리면 대…","likes":9,"comments":9,"views":49688,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true},{"url":"https://instagram.com/p/Dgef6QQSXTw","date":"2026-12-03","reel":true,"cap":"라운드 법카 찬스💳: 두유 미슐랭 편 탕비실에 쟁여둘 두유를 고르기 위해 대표님께 두유 5종을 먹여봤습니다😎 일하다 보면 자꾸 간식이 당기는 에디터. 단백질도 챙길 겸 두유를 사려는데, 이왕이면 회사 돈으로 사…","likes":270,"comments":11,"views":29725,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true},{"url":"https://instagram.com/p/Dgea7mGo5da","date":"2026-12-03","reel":false,"cap":"레드카펫까지 이어진 〈듄〉의 세계관 🪐 미국 로스앤젤레스에서 〈듄: 파트 3〉 월드 프리미어가 개최했습니다. 이날 배우들은 영화 속 세계관을 연상시키는 스타일링으로 레드카펫에 등장했는데요. 젠데이아(@zenday…","likes":268,"comments":2,"views":0,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true},{"url":"https://instagram.com/p/DgeE10bS93g","date":"2026-12-03","reel":false,"cap":"드디어 토스뱅크도 애플페이 됩니다! 💳 오늘(3일) 오후 1시부터 토스뱅크에서도 애플페이를 사용할 수 있습니다. 이제 토스뱅크 체크카드를 아이폰에 등록하면 실물 카드 없이도 결제할 수 있는데요. 특히 해외여행을…","likes":430,"comments":6,"views":0,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true},{"url":"https://instagram.com/p/DgeFW6zo9dZ","date":"2026-12-03","reel":false,"cap":"CL부터 우즈까지, 셀럽들의 오사카 피자 방앗간🍕 MAMA 오사카 일정이 끝난 뒤 씨엘부터 우즈, 타잔까지 발걸음을 옮긴 이곳은? 바로 일본 그래픽 아티스트 베르디(@verdy)가 오사카에 오픈한 ‘헨리스 피자(…","likes":293,"comments":2,"views":0,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true},{"url":"https://instagram.com/p/Dgd5MgnI3is","date":"2026-12-03","reel":false,"cap":"저스틴 비버의 브랜드 스카이락(@skylrk)이 오는 6일(일) 첫 오디오 컬렉션을 출시합니다. 돔 형태의 스피커부터 LED 유선 이어폰, 자석 보조배터리, 충전 케이블까지 총 6종을 선보이는데요. 그중 눈여겨볼…","likes":297,"comments":2,"views":0,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true},{"url":"https://instagram.com/p/DgcQTEKo2oA","date":"2026-12-02","reel":false,"cap":"크리스마스까지 영화 도장 깨기 시작🎅🏼 왓챠(@watcha_kr)가 크리스마스를 맞아 영화 어드벤트 캘린더를 공개했습니다. 12월의 하루를 영화 한 편으로 채울 수 있도록 두 가지 테마의 캘린더를 준비했는데요.…","likes":257,"comments":3,"views":0,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true},{"url":"https://instagram.com/p/DgcJY34I_87","date":"2026-12-02","reel":false,"cap":"올해 세계에서 가장 핫한 바, 레오네(@barleonehk)에 에디터가 직접 다녀왔습니다. 🍸 홍콩에 위치한 바 레오네는 ‘The World’s 50 Best Bars 2026’에서 2년 연속 세계 1위에 오른…","likes":252,"comments":3,"views":0,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true},{"url":"https://instagram.com/p/Dgb8Lu8oy37","date":"2026-12-02","reel":false,"cap":"팬톤(@pantone)이 2027년 올해의 컬러로 ‘아쿠아 스플래시(Aqua Splash, PANTONE 14-4812)’를 선정했습니다. 푸른색의 청량함과 녹색의 생기를 동시에 담은 청록빛 컬러로, 자유와 변화,…","likes":302,"comments":3,"views":0,"followers":101312,"at":"2026-12-03T08:00:00Z","temp":true}],"followers":{"2026-12-03":101312,"2026-12-04":101124},"notes":{"2026-11-30":{"why":{"https://instagram.com/p/DgeE10bS93g":"생활 밀착 소식 + 당일 발행(오늘 1시부터)","https://instagram.com/p/Dgb8Lu8oy37":"연말 이슈지만 다른 매체도 동시 다룸(가설)","https://instagram.com/p/Dgd5MgnI3is":"셀럽 브랜드 신제품, 평균 수준","https://instagram.com/p/DgeFW6zo9dZ":"셀럽 다수 언급, 평균 수준","https://instagram.com/p/Dgef6QQSXTw":"댓글 11개 = 이번 주 최다, 대화형 소재","https://instagram.com/p/Dgea7mGo5da":"해외 행사, 평균 수준","https://instagram.com/p/DgcQTEKo2oA":"시즌 이벤트 소개, 평균 수준","https://instagram.com/p/DgcJY34I_87":"에디터 방문기, 측정 1일 차","https://instagram.com/p/Dgek0vOyEZd":"조회 4.9만인데 좋아요 9 → 좋아요 숨김 가능성, 조회수로 판단 필요"},"todos":[{"tag":"더 할 것","t":"생활 밀착 뉴스(결제·앱 업데이트) 당일 발행","r":"토스뱅크 애플페이 — 반응 1위, 피드 중 댓글 최다"},{"tag":"확산 키우기","t":"오리지널 릴스(라운드 법카 찬스) 주 2회 고정","r":"두유 편 조회 3만(이번 주 릴스 최고) · 댓글 11개(이번 주 최다)"},{"tag":"실험","t":"해외 셀럽·행사 소식은 첫 줄에 한국 연결고리","r":"듄 프리미어·스카이락 등 해외 소식은 반응 보통 이하(가설)"}],"insights":[{"h":"생활 밀착 속보가 반응 1위","d":"토스뱅크 애플페이 4.3명 = 평균 3.0명의 1.5배. 나머지 7개는 2.5~3.0명에 몰림"},{"h":"댓글은 오리지널 릴스 한 편에 몰림","d":"댓글 32개 중 11개가 라운드 법카 찬스 두유 편(조회 3만)"},{"h":"앞부분 계정 태그(@)는 반응을 올리지 못함(가설)","d":"태그 있음 6개 평균 2.8명 · 없음 2개 3.5명 — 게시물 8개라 참고용"}]}},"brand":["https://instagram.com/p/Dgek0vOyEZd"],"start":"2026-12-03","built":"2026-12-04T02:58:44.554Z"};</script>
+<script>// ROUND 인스타 주간 리뷰 — 브라우저 쪽 코드 (build-site.mjs가 HTML에 그대로 넣는다. D = 데이터)
+// 2026-12-04 헤이님: "좀 더 구체적인 분석과 데이터로" → 지난주 대비·숫자 요약·게시물별 반응·요일·캡션 첫 줄·24시간 이후 성장·주별 흐름·팔로워 추이 추가
 const DAY = 864e5, KST = 9 * 3600e3;
-const kd = (iso) => new Date(Date.parse(iso) + KST).toISOString().slice(0, 10);          // ISO → KST 날짜
+const kd = (iso) => new Date(Date.parse(iso) + KST).toISOString().slice(0, 10);
 const ymd = (d) => d.toISOString().slice(0, 10), P = (s) => new Date(s + "T00:00:00Z");
 const monday = (s) => { const d = P(s), w = (d.getUTCDay() + 6) % 7; return ymd(new Date(d - w * DAY)); };
 const add = (s, n) => ymd(new Date(P(s).getTime() + n * DAY));
 const label = (ws) => { const th = P(add(ws, 3)); return (th.getUTCMonth() + 1) + "월 " + Math.ceil(th.getUTCDate() / 7) + "주"; };
 const md = (s) => { const d = P(s); return (d.getUTCMonth() + 1) + "/" + d.getUTCDate(); };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const n = (x) => (x === "" || x == null || x === 0 && false ? "—" : Number(x).toLocaleString("ko-KR"));
-const man = (x) => (x >= 1e4 ? Number((x / 1e4).toFixed(1)) + "만" : n(x));
-const per1k = (x) => (x * 1000).toFixed(1) + "명", per100 = (x) => (x * 100).toFixed(1) + "개";
-const rel = (x) => (x >= 1 ? "팔로워 수의 " + x.toFixed(1) + "배" : "팔로워 수의 " + Math.round(x * 100) + "%");
-const pc = (x, d = 1) => (isFinite(x) ? (x * 100).toFixed(d) + "%" : "—");
+const n = (x) => (x === "" || x == null ? "—" : Number(x).toLocaleString("ko-KR"));
+const man = (x) => (x >= 1e4 ? Number((x / 1e4).toFixed(1)) + "만" : n(Math.round(x)));
+const per1k = (x) => (x * 1000).toFixed(1) + "명";
+const sg = (x, f = n) => (x > 0 ? "+" : x < 0 ? "−" : "±") + f(Math.abs(x));
+const avg = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);
+const sum = (a, f) => a.reduce((s, p) => s + f(p), 0);
+const $ = (id) => document.getElementById(id);
 const today = kd(new Date().toISOString());
 const isBrand = (p) => D.brand.includes(p.url) || /#광고|#제작지원|#협찬|\(광고\)/.test(p.cap);
 const measured = D.posts.filter((p) => !p.pending).map((p) => ({ ...p, wk: monday(kd(p.at)) }));
@@ -75,76 +103,199 @@ const pendingAll = D.posts.filter((p) => p.pending);
 const hasDay = new Set(measured.map((p) => kd(p.at)));
 const fdays = Object.keys(D.followers).sort();
 const folAt = (s) => { let v = null; for (const d of fdays) if (d <= s) v = D.followers[d]; return v; };
+const er = (p) => (p.likes + p.comments) / p.followers;
+// 캡션 첫 줄 = 첫 이모지·문장부호(. ! ?) 전까지 (캡션은 앞 120자만 수집됨)
+const hook = (c) => (String(c).match(/^[^.!?\n\p{Extended_Pictographic}]*[.!?]?/u) || [""])[0].trim();
+const ttl = (c) => { const h = hook(c) || c; return esc(h.length > 22 ? h.slice(0, 22) + "…" : h); };
+const EMPTY = (t) => '<div class="empty">' + t + "</div>";
 let sel = monday(today), view = today.slice(0, 7);
-const er = (p) => (p.likes + p.comments) / p.followers, vr = (p) => (p.views ? p.views / p.followers : 0), cr = (p) => (p.likes ? p.comments / p.likes : 0);
+
+// 주 단위 지표 (타일·지난주 대비·주별 흐름이 같은 계산을 쓴다)
+function stats(ws) {
+  const end = add(ws, 6), wk = measured.filter((p) => p.wk === ws), own = wk.filter((p) => !isBrand(p)), reels = wk.filter((p) => p.views);
+  const cFrom = ws > D.start ? ws : D.start, cTo = end < today ? end : today, days = cFrom <= cTo ? (P(cTo) - P(cFrom)) / DAY + 1 : 0;
+  const cnt = D.posts.filter((p) => p.date >= cFrom && p.date <= cTo).length;
+  const fE = folAt(end < today ? end : today), fS = folAt(add(ws, -1));
+  return { ws, end, wk, own, reels, days, cnt, cFrom, cTo, fE,
+    ppd: days ? cnt / days : null,
+    er: own.length ? avg(own.map(er)) : null,
+    rv: reels.length ? avg(reels.map((p) => p.views)) : null,
+    cm: own.length ? avg(own.map((p) => p.comments)) : null,
+    net: fS != null && fE != null && fdays[0] < ws ? fE - fS : null,
+    fDays: Math.max(1, (P(end < today ? end : today) - P(add(ws, -1))) / DAY) };
+}
+const dl = (c, p, f) => (c == null || p == null ? "" : '<div class="dl">' + (c > p ? "▲ " : c < p ? "▼ " : "– ") + f(Math.abs(c - p)) + " · 지난주 " + f(p) + "</div>");
+
+// 말풍선 (마우스 올리기 / 폰은 누르기)
+const tip = document.createElement("div"); tip.id = "tip"; document.body.appendChild(tip);
+const showTip = (e) => { const t = e.target.closest && e.target.closest("[data-tip]"); if (!t) { tip.style.display = "none"; return; }
+  tip.textContent = t.dataset.tip; tip.style.display = "block";
+  tip.style.left = Math.max(8, Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8)) + "px"; tip.style.top = e.clientY + 16 + "px"; };
+document.addEventListener("pointermove", showTip); document.addEventListener("pointerdown", showTip);
+addEventListener("scroll", () => (tip.style.display = "none"), { passive: true });
 
 function cal() {
-  const [y, m] = view.split("-").map(Number); document.getElementById("mt").textContent = y + "년 " + m + "월";
-  const first = view + "-01", start = monday(first); let h = "월화수목금토일".split("").map((d) => '<div class="dow">' + d + "</div>").join("");
+  const [y, m] = view.split("-").map(Number); $("mt").textContent = y + "년 " + m + "월";
+  const start = monday(view + "-01"); let h = "월화수목금토일".split("").map((d) => '<div class="dow">' + d + "</div>").join("");
   for (let i = 0; i < 42; i++) { const d = add(start, i); if (i >= 35 && d.slice(0, 7) !== view) break;
     const c = ["d", d.slice(0, 7) !== view ? "out" : "", monday(d) === sel ? "sel" : "", hasDay.has(d) ? "has" : "", d === today ? "today" : ""].join(" ");
     h += '<div class="' + c + '" data-d="' + d + '" title="' + label(monday(d)) + '">' + Number(d.slice(8)) + "</div>"; }
-  const el = document.getElementById("cal"); el.innerHTML = h;
-  el.querySelectorAll(".d").forEach((x) => (x.onclick = () => { sel = monday(x.dataset.d); render(); }));
+  $("cal").innerHTML = h;
+  $("cal").querySelectorAll(".d").forEach((x) => (x.onclick = () => { sel = monday(x.dataset.d); render(); }));
 }
-const list = (id, title, sub, arr, val, fmt, max) => {
-  max = max || Math.max(...arr.map(val), 1e-9); const why = (D.notes[sel] || {}).why || {};
-  document.getElementById(id).innerHTML = "<h3>" + title + '</h3><p class="sub">' + sub + "</p>" + (arr.length ? '<ol class="rank">' + arr.map((p, i) =>
-    '<li><span class="no">' + String(i + 1).padStart(2, "0") + '</span><div class="body"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.cap.slice(0, 46)) + "…</a>" +
-    '<div class="meta">' + md(p.date) + " · " + (p.reel ? "릴스" : "피드") + " · 좋아요 " + n(p.likes) + " · 댓글 " + n(p.comments) + (p.views ? " · 조회 " + n(p.views) : "") + (p.temp ? " · 임시값" : "") + "</div>" +
-    '<div class="bar" title="' + fmt(val(p), p).join(" ") + '"><i style="width:' + Math.max(2, (val(p) / max) * 100) + '%"></i></div>' + (why[p.url] ? '<div class="why">' + esc(why[p.url]) + "</div>" : "") +
-    '</div><b class="val">' + fmt(val(p), p)[0] + "<small>" + fmt(val(p), p)[1] + "</small></b></li>").join("") + "</ol>" : '<div class="empty">이 주에는 해당 게시물이 없습니다.</div>');
-};
+
+// 세로 막대 묶음 (주별 흐름·요일)
+function cols(items, fmt) {
+  const mx = Math.max(...items.map((x) => x.v ?? 0), 1e-9);
+  return '<div class="cols" style="grid-template-columns:repeat(' + items.length + ',1fr)">' + items.map((x) =>
+    '<div class="c' + (x.on ? " on" : "") + '" data-tip="' + esc(x.tip + "\n" + (x.v == null ? "데이터 없음" : fmt(x.v))) + '"><em>' + (x.on && x.v != null ? fmt(x.v) : "") + "</em>" +
+    '<i style="height:' + (x.v == null ? 0 : Math.max(3, (x.v / mx) * 78)) + 'px"></i><small>' + x.lab + "</small></div>").join("") + "</div>";
+}
+
+// 팔로워 추이 선 (최근 35일)
+function folLine(endDay) {
+  const pts = fdays.filter((d) => d <= endDay && d > add(endDay, -35)).map((d) => [d, D.followers[d]]);
+  if (pts.length < 2) return EMPTY(pts.length ? md(pts[0][0]) + " " + n(pts[0][1]) + "명 · 이틀 이상 쌓이면 선으로 표시" : "팔로워 기록 없음");
+  const W = 640, H = 170, L = 10, R = 92, T = 16, B = 26, t0 = P(pts[0][0]).getTime(), t1 = Math.max(P(pts.at(-1)[0]).getTime(), t0 + DAY);
+  let lo = Math.min(...pts.map((p) => p[1])), hi = Math.max(...pts.map((p) => p[1])); const padv = Math.max(50, (hi - lo) * 0.2); lo -= padv; hi += padv;
+  const X = (d) => L + ((P(d).getTime() - t0) / (t1 - t0)) * (W - L - R), Y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const path = pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join(" "), last = pts.at(-1);
+  return '<svg viewBox="0 0 ' + W + " " + H + '" class="line" role="img" aria-label="팔로워 추이">' +
+    '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" class="ax"/>' +
+    '<path d="' + path + '" class="ln"/>' + pts.map((p, i) => { const ch = i ? p[1] - pts[i - 1][1] : null;
+      return '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="3.5" class="pt"/><circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="12" class="hit" data-tip="' + esc(md(p[0]) + " · " + n(p[1]) + "명" + (ch != null ? "\n전 기록 대비 " + sg(ch) + "명" : "")) + '"/>'; }).join("") +
+    '<text x="' + (X(last[0]) + 8) + '" y="' + (Y(last[1]) + 4) + '" class="tl">' + n(last[1]) + "</text>" +
+    '<text x="' + L + '" y="' + (H - 8) + '" class="tx">' + md(pts[0][0]) + '</text><text x="' + (W - R) + '" y="' + (H - 8) + '" class="tx" text-anchor="end">' + md(last[0]) + "</text></svg>";
+}
+
+// 숫자로 본 이번 주 (자동 계산 — 지어낸 숫자 없음)
+function facts(s, pv) {
+  const o = s.own, F = []; if (!o.length) return F;
+  const by = [...o].sort((a, b) => er(b) - er(a)), t = by[0];
+  F.push("반응 1위 <b>「" + ttl(t.cap) + "」</b> " + per1k(er(t)) + " — 이번 주 평균 " + per1k(s.er) + "의 <b>" + (er(t) / s.er).toFixed(1) + "배</b>");
+  if (o.length >= 5) { const k = Math.ceil(o.length / 3), hi = avg(by.slice(0, k).map(er)), lo = avg(by.slice(k).map(er));
+    F.push("상위 " + k + "개 평균 " + per1k(hi) + " · 나머지 " + (o.length - k) + "개 평균 " + per1k(lo) + " → <b>" + ((hi - lo) * 1000).toFixed(1) + "명 차이</b>"); }
+  const cmT = sum(o, (p) => p.comments), lkT = sum(o, (p) => p.likes), cTop = [...o].sort((a, b) => b.comments - a.comments)[0];
+  F.push("게시물 " + o.length + "개 · 좋아요 합계 " + n(lkT) + " · 댓글 합계 " + n(cmT));
+  if (cmT && o.length > 1) F.push("댓글 " + cmT + "개 중 <b>" + cTop.comments + "개</b>가 「" + ttl(cTop.cap) + "」 한 게시물에서");
+  if (s.reels.length) { const r = [...s.reels].sort((a, b) => b.views - a.views)[0];
+    F.push("릴스 " + s.reels.length + "개 조회 합계 " + man(sum(s.reels, (p) => p.views)) + " · 최고 「" + ttl(r.cap) + "」 <b>" + man(r.views) + "</b>"); }
+  if (pv && pv.er != null) F.push("평균 반응 지난주 " + per1k(pv.er) + " → 이번 주 <b>" + per1k(s.er) + "</b>");
+  if (s.net != null) F.push("팔로워 <b>" + sg(s.net) + "명</b> (하루 평균 " + sg(Math.round(s.net / s.fDays)) + "명)");
+  return F;
+}
+
+// 캡션 첫 줄 요소별 평균 반응 (최근 4주)
+const FX = [
+  ["첫 줄에 이모지", (p) => /\p{Extended_Pictographic}/u.test(p.cap.slice(0, hook(p.cap).length + 3))],
+  ["첫 줄이 질문", (p) => /\?$/.test(hook(p.cap))],
+  ["첫 줄에 숫자", (p) => /\d/.test(hook(p.cap))],
+  ["첫 줄 20자 이하", (p) => hook(p.cap).length <= 20],
+  ["앞부분에 계정 태그(@)", (p) => /@/.test(p.cap)],
+  ["에디터·라운드 직접 출연·체험", (p) => /에디터|대표님|라운드/.test(p.cap)],
+];
+function hookTable(pool) {
+  if (pool.length < 4) return EMPTY("게시물이 4개 이상 쌓이면 표시합니다.");
+  const rows = FX.map(([name, f]) => { const y = pool.filter(f), no = pool.filter((p) => !f(p)); return { name, y, no, ya: y.length ? avg(y.map(er)) : null, na: no.length ? avg(no.map(er)) : null }; });
+  const mx = Math.max(...rows.flatMap((r) => [r.ya ?? 0, r.na ?? 0]), 1e-9);
+  const side = (lab, arr, a) => '<div class="fs"><span>' + lab + " " + arr.length + '개</span><div class="ht"><i style="width:' + (a == null ? 0 : Math.max(2, (a / mx) * 100)) + '%"></i></div><b>' + (a == null ? "—" : per1k(a)) + "</b></div>";
+  return rows.map((r) => { const ok = r.y.length >= 2 && r.no.length >= 2, d = ok ? (r.ya - r.na) * 1000 : 0;
+    const v = !ok ? "비교할 게시물 부족" : Math.abs(d) < 0.3 ? "차이 작음" : (d > 0 ? "있을 때 " : "없을 때 ") + Math.abs(d).toFixed(1) + "명 높음";
+    return '<div class="fx"><div class="fh"><b>' + r.name + "</b><span" + (ok && Math.abs(d) >= 0.3 ? ' class="hi"' : "") + ">" + v + "</span></div>" + side("있음", r.y, r.ya) + side("없음", r.no, r.na) + "</div>"; }).join("");
+}
+
 function render() {
   view = sel.slice(0, 7) === add(sel, 6).slice(0, 7) ? sel.slice(0, 7) : add(sel, 3).slice(0, 7); cal();
-  const end = add(sel, 6), wk = measured.filter((p) => p.wk === sel), own = wk.filter((p) => !isBrand(p));
+  const s = stats(sel), pv = stats(add(sel, -7)), { end, wk, own } = s, has = (x) => x.wk.length > 0;
   const pendW = pendingAll.filter((p) => p.date >= sel && p.date <= end), pend = pendW.filter((p) => p.est_ok).length, lost = pendW.length - pend;
-  const cur = today >= sel && today <= end, fut = sel > today;
-  document.getElementById("wt").textContent = P(add(sel, 3)).getUTCFullYear() + "년 " + label(sel) + (cur ? " · 진행 중" : "");
-  document.getElementById("wr").textContent = md(sel) + "(월) – " + md(end) + "(일)";
-  const temp = wk.some((p) => p.temp);
-  document.getElementById("badges").innerHTML = '<span class="badge">측정 완료 ' + wk.length + "개</span>" + (pend ? '<span class="badge">24시간 측정 대기 ' + pend + "개</span>" : "") + (lost ? '<span class="badge" title="수집이 끊긴 사이 올라와 게시 시각을 알 수 없는 게시물">측정 불가 ' + lost + "개</span>" : "");
-  const fE = folAt(end), fS = folAt(add(sel, -1)), days = cur ? Math.max(1, (P(today) - P(sel)) / DAY + 1) : 7;
-  const cFrom = sel > D.start ? sel : D.start, cTo = end < today ? end : today, cntDays = cFrom <= cTo ? (P(cTo) - P(cFrom)) / DAY + 1 : 0;
-  const cntPosts = D.posts.filter((p) => p.date >= cFrom && p.date <= cTo).length;
-  const allReels = wk.filter((p) => p.views);
-  const reels = own.filter((p) => p.views), lk = own.reduce((s, p) => s + p.likes, 0), cm = own.reduce((s, p) => s + p.comments, 0);
-  const tile = (l, v, s) => '<div class="tile"><div class="label">' + l + '</div><div class="value">' + v + '</div><div class="note">' + s + "</div></div>";
-  document.getElementById("tiles").innerHTML = fut ? "" :
-    tile("팔로워", n(fE), fS != null && fE != null && fdays[0] < sel ? "순증 " + (fE - fS >= 0 ? "+" : "") + n(fE - fS) : "순증은 지난주 값이 있어야 표시") +
-    tile("하루 평균 게시물", cntDays ? (cntPosts / cntDays).toFixed(1) + '<small style="font-size:14px">개</small>' : "—", cntDays ? md(cFrom) + (cntDays > 1 ? "–" + md(cTo) : "") + " " + cntPosts + "개 ÷ " + cntDays + "일" : "수집 전") +
-    tile("릴스 평균 조회수", allReels.length ? man(Math.round(allReels.reduce((s, p) => s + p.views, 0) / allReels.length)) : "—", allReels.length ? "수집된 릴스 " + allReels.length + "개 · 최고 " + man(Math.max(...allReels.map((p) => p.views))) : "이 주 릴스 없음") +
-    tile("게시물당 평균 댓글", own.length ? (cm / own.length).toFixed(1) + '<small style="font-size:14px">개</small>' : "—", own.length ? "최다 " + Math.max(...own.map((p) => p.comments)) + "개" : "");
-  document.getElementById("warn").innerHTML = fut ? '<div class="warn">아직 오지 않은 주입니다.</div>' : temp ? '<div class="warn">이 주는 수집 첫 주라 <b>12/3에 보인 최근 게시물 9개만</b> 들어 있습니다(11/30~12/2 게시물 대부분은 수집 전이라 빠짐). 숫자는 <b>임시값</b>(24시간 기준 아님)이고, 12/3 밤부터 하루 2번(14·19시) 모든 게시물이 쌓입니다.</div>' : !wk.length ? '<div class="warn">이 주에는 아직 측정된 게시물이 없습니다.</div>' : "";
-  const byEr = [...own].sort((a, b) => er(b) - er(a)), top = byEr.length ? er(byEr[0]) : 0, feed = own.filter((p) => !p.views);
-  const fCr = feed.reduce((s, p) => s + p.comments, 0) / Math.max(1, feed.reduce((s, p) => s + p.likes, 0));
-  // 잘 된 콘텐츠 = 반응 상위 + 확산 1위 + 댓글 1위를 한 목록으로(중복 없음, 헤이님 2026-12-03: 세 목록이 비슷함)
-  const best = [], pick = (p, why) => { if (!p) return; let x = best.find((q) => q.p === p); if (!x) best.push((x = { p, why: [] })); if (!x.why.includes(why)) x.why.push(why); };
-  pick([...reels].sort((a, b) => b.views - a.views)[0], "가장 많이 퍼짐");
+  const cur = today >= sel && today <= end, fut = sel > today, temp = wk.some((p) => p.temp), note = D.notes[sel] || {};
+  $("wt").textContent = P(add(sel, 3)).getUTCFullYear() + "년 " + label(sel) + (cur ? " · 진행 중" : "");
+  $("wr").textContent = md(sel) + "(월) – " + md(end) + "(일)";
+  $("badges").innerHTML = '<span class="badge">측정 완료 ' + wk.length + "개</span>" + (pend ? '<span class="badge">24시간 측정 대기 ' + pend + "개</span>" : "") + (lost ? '<span class="badge" title="수집이 끊긴 사이 올라와 게시 시각을 알 수 없는 게시물">측정 불가 ' + lost + "개</span>" : "");
+  const P2 = has(pv) ? pv : {}, f1 = (x) => (x * 1000).toFixed(1) + "명", fC = (x) => x.toFixed(1) + "개";
+  const tile = (l, v, s2, d) => '<div class="tile"><div class="label">' + l + '</div><div class="value">' + v + '</div><div class="note">' + s2 + "</div>" + (d || "") + "</div>";
+  const sm = (t) => '<small style="font-size:14px">' + t + "</small>";
+  $("tiles").innerHTML = fut ? "" :
+    tile("팔로워", n(s.fE), s.net != null ? "순증 " + sg(s.net) : "순증은 지난주 값이 있어야 표시", s.net != null && pv.net != null ? '<div class="dl">지난주 순증 ' + sg(pv.net) + "</div>" : "") +
+    tile("평균 반응", s.er != null ? (s.er * 1000).toFixed(1) + sm("명") : "—", "팔로워 1천 명당 좋아요·댓글", dl(s.er, P2.er, f1)) +
+    tile("하루 평균 게시물", s.ppd != null ? s.ppd.toFixed(1) + sm("개") : "—", s.days ? md(s.cFrom) + (s.days > 1 ? "–" + md(s.cTo) : "") + " " + s.cnt + "개 ÷ " + s.days + "일" : "수집 전", dl(s.ppd, P2.ppd, fC)) +
+    tile("릴스 평균 조회수", s.rv != null ? man(s.rv) : "—", s.reels.length ? "수집된 릴스 " + s.reels.length + "개 · 최고 " + man(Math.max(...s.reels.map((p) => p.views))) : "이 주 릴스 없음", dl(s.rv, P2.rv, man)) +
+    tile("게시물당 평균 댓글", s.cm != null ? s.cm.toFixed(1) + sm("개") : "—", own.length ? "최다 " + Math.max(...own.map((p) => p.comments)) + "개" : "", dl(s.cm, P2.cm, fC));
+  $("warn").innerHTML = fut ? '<div class="warn">아직 오지 않은 주입니다.</div>' : temp ? '<div class="warn">이 주는 수집 첫 주라 <b>12/3에 보인 최근 게시물 9개만</b> 들어 있습니다(11/30~12/2 게시물 대부분은 수집 전이라 빠짐). 숫자는 <b>임시값</b>(24시간 기준 아님)이고, 12/3 밤부터 하루 2번(14·19시) 모든 게시물이 쌓입니다.</div>' : !wk.length ? '<div class="warn">이 주에는 아직 측정된 게시물이 없습니다.</div>' : "";
+
+  // 숫자로 본 이번 주 + 해석(월요일 자동 작성)
+  const F = facts(s, has(pv) ? pv : null), ins = note.insights || [];
+  $("s-key").innerHTML = "<h3>숫자로 본 이번 주</h3>" + '<p class="sub">브랜드 협업 표시 게시물 제외 · 반응 = 팔로워 1,000명당 좋아요·댓글 수' + (temp ? " · 임시값" : "") + "</p>" +
+    (F.length ? '<div class="key2"><div><div class="kh">데이터</div><ul class="facts">' + F.map((x) => "<li>" + x + "</li>").join("") + "</ul></div>" +
+      '<div><div class="kh">해석</div>' + (ins.length ? '<ol class="ins">' + ins.map((x) => "<li><b>" + esc(x.h) + "</b><span>" + esc(x.d) + "</span></li>").join("") + "</ol>" : EMPTY("주가 끝난 뒤 월요일에 작성됩니다.")) + "</div></div>"
+      : EMPTY("이 주에는 측정된 게시물이 없습니다."));
+
+  // 이번 주 잘 된 콘텐츠 = 반응 상위 + 가장 많이 퍼진 릴스 + 댓글 최다 (중복 없이 최대 5)
+  const byEr = [...own].sort((a, b) => er(b) - er(a)), best = [], why = note.why || {};
+  const pick = (p, w) => { if (!p) return; let x = best.find((q) => q.p === p); if (!x) best.push((x = { p, why: [] })); if (w && !x.why.includes(w)) x.why.push(w); };
+  pick([...own.filter((p) => p.views)].sort((a, b) => b.views - a.views)[0], "가장 많이 퍼짐");
   pick([...own].sort((a, b) => b.comments - a.comments)[0], "댓글이 가장 많이 달림");
   for (const p of byEr) { if (best.length >= 5) break; pick(p, byEr.indexOf(p) === 0 ? "반응 1위" : ""); }
+  if (byEr[0]) pick(byEr[0], "반응 1위");
   best.sort((a, b) => er(b.p) - er(a.p));
-  const avgEr = own.reduce((s, p) => s + er(p), 0) / Math.max(1, own.length);
-  const why = (D.notes[sel] || {}).why || {};
-  document.getElementById("s-best").innerHTML = "<h3>이번 주 잘 된 콘텐츠</h3>" + '<p class="sub">반응 순 · 밑줄 = 그 숫자가 이번 주 1위' + (own.length ? " · 이번 주 평균 반응 " + per1k(avgEr) : "") + "</p>" +
-    (best.length ? '<ol class="rank">' + best.map(({ p, why: w }, i) => { w = w.filter(Boolean);
-      const st = (lbl, v, hi) => '<div class="' + (hi ? "hi" : "") + '"><b>' + v + "</b>" + lbl + "</div>";
-      return '<li><span class="no">' + String(i + 1).padStart(2, "0") + '</span><div class="body"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.cap.slice(0, 50)) + "…</a>" +
-        '<div class="meta">' + md(p.date) + " · " + (p.reel ? "릴스" : "피드") + " · 좋아요 " + n(p.likes) + " · 댓글 " + n(p.comments) + (p.views ? " · 조회 " + n(p.views) : "") + (p.temp ? " · 임시값" : "") + "</div>" +
-        (w.length ? '<div class="chips">' + w.map((t) => '<span class="chip">' + t + "</span>").join("") + "</div>" : "") +
-        (why[p.url] ? '<div class="why">' + esc(why[p.url]) + "</div>" : "") + "</div>" +
-        '<div class="stats">' + st("팔로워 1천 명당 반응", per1k(er(p)), w.includes("반응 1위")) + st("댓글", n(p.comments) + "개", w.includes("댓글이 가장 많이 달림")) + st("조회", p.views ? man(p.views) : "—", w.includes("가장 많이 퍼짐")) + "</div></li>"; }).join("") + "</ol>"
-    : '<div class="empty">이 주에는 측정된 게시물이 없습니다.</div>');
-  const todos = (D.notes[sel] || {}).todos || [];
-  document.getElementById("s-todo").innerHTML = "<h3>다음 주 할 일</h3>" + (todos.length ? '<ol class="todo">' + todos.map((t) => '<li><div class="tag">' + esc(t.tag) + '</div><div class="t">' + esc(t.t) + '</div><div class="r">' + esc(t.r) + "</div></li>").join("") + "</ol>" : '<div class="empty">주가 끝난 뒤 월요일에 작성됩니다.</div>');
-  document.getElementById("s-all").innerHTML = "<details><summary>게시물 전체 표 보기 (" + wk.length + "개)</summary><table><tr><th>게시일</th><th>포맷</th><th>캡션</th><th>좋아요</th><th>댓글</th><th>조회</th><th>반응<br><small>1,000명당</small></th><th>측정</th></tr>" +
-    [...wk].sort((a, b) => a.date < b.date ? 1 : -1).map((p) => "<tr><td>" + md(p.date) + "</td><td>" + (p.reel ? "릴스" : "피드") + "" + '</td><td><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.cap.slice(0, 32)) + '…</a></td><td class="num">' + n(p.likes) + '</td><td class="num">' + n(p.comments) + '</td><td class="num">' + (p.views ? n(p.views) : "—") + '</td><td class="num">' + per1k(er(p)) + "</td><td>" + (p.temp ? "임시값" : "약 " + Math.round(p.hours) + "시간") + "</td></tr>").join("") + "</table></details>";
+  const st = (lbl, v, hi) => '<div class="' + (hi ? "hi" : "") + '"><b>' + v + "</b>" + lbl + "</div>";
+  $("s-best").innerHTML = "<h3>이번 주 잘 된 콘텐츠</h3>" + '<p class="sub">반응 순 · 밑줄 = 그 숫자가 이번 주 1위' + (own.length ? " · 이번 주 평균 반응 " + per1k(s.er) : "") + "</p>" +
+    (best.length ? '<ol class="rank">' + best.map(({ p, why: w }, i) =>
+      '<li><span class="no">' + String(i + 1).padStart(2, "0") + '</span><div class="body"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.cap.slice(0, 50)) + "…</a>" +
+      '<div class="meta">' + md(p.date) + " · " + (p.reel ? "릴스" : "피드") + " · 좋아요 " + n(p.likes) + " · 댓글 " + n(p.comments) + (p.views ? " · 조회 " + n(p.views) : "") + " · 평균의 " + (er(p) / s.er).toFixed(1) + "배" + (p.temp ? " · 임시값" : "") + "</div>" +
+      (w.length ? '<div class="chips">' + w.map((t) => '<span class="chip">' + t + "</span>").join("") + "</div>" : "") +
+      (why[p.url] ? '<div class="why">' + esc(why[p.url]) + "</div>" : "") + "</div>" +
+      '<div class="stats">' + st("팔로워 1천 명당 반응", per1k(er(p)), w.includes("반응 1위")) + st("댓글", n(p.comments) + "개", w.includes("댓글이 가장 많이 달림")) + st("조회", p.views ? man(p.views) : "—", w.includes("가장 많이 퍼짐")) + "</div></li>").join("") + "</ol>"
+      : EMPTY("이 주에는 측정된 게시물이 없습니다."));
+
+  // 게시물별 반응 (전체, 세로 점선 = 이번 주 평균)
+  const mxE = byEr.length ? er(byEr[0]) : 1;
+  $("s-dist").innerHTML = "<h3>게시물별 반응</h3>" + '<p class="sub">이번 주 전체 ' + own.length + "개 · 세로 점선 = 평균 " + (s.er != null ? per1k(s.er) : "—") + " · ▶ = 릴스 · 막대를 누르면 숫자</p>" +
+    (byEr.length ? byEr.map((p) => '<div class="hr" data-tip="' + esc(md(p.date) + " · " + (p.reel ? "릴스" : "피드") + "\n좋아요 " + n(p.likes) + " · 댓글 " + n(p.comments) + (p.views ? " · 조회 " + n(p.views) : "") + "\n평균의 " + (er(p) / s.er).toFixed(1) + "배") + '">' +
+      '<a class="hl" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + (p.reel ? "▶ " : "") + ttl(p.cap) + '</a><div class="ht"><i style="width:' + Math.max(2, (er(p) / mxE) * 100) + '%"></i><s style="left:' + (s.er / mxE) * 100 + '%"></s></div><b>' + per1k(er(p)) + "</b></div>").join("")
+      : EMPTY("이 주에는 측정된 게시물이 없습니다."));
+
+  // 최근 4주 풀 (요일·캡션 분석)
+  const w4 = add(sel, -21), pool = measured.filter((p) => p.wk >= w4 && p.wk <= sel && !isBrand(p));
+  const poolSub = "최근 4주(" + md(w4) + "–" + md(end) + ") 게시물 " + pool.length + "개 기준" + (pool.length < 12 ? " · 아직 적어 참고용" : "");
+  const dows = "월화수목금토일".split("").map((lab, i) => { const a = pool.filter((p) => (P(p.date).getUTCDay() + 6) % 7 === i); return { lab: lab + "<br>" + a.length + "개", v: a.length ? avg(a.map(er)) : null, k: a.length, tip: lab + "요일 게시 " + a.length + "개 · 평균 반응" }; });
+  const ok = dows.filter((x) => x.k >= 2); if (ok.length >= 2) ok.sort((a, b) => b.v - a.v)[0].on = true;
+  const bestD = dows.find((x) => x.on);
+  $("s-dow").innerHTML = "<h3>요일별 평균 반응</h3>" + '<p class="sub">' + poolSub + " · 게시일 기준" + (bestD ? " · 진한 막대 = 2개 이상 올린 요일 중 1위" : "") + "</p>" +
+    (pool.length ? cols(dows, per1k) + (bestD ? '<p class="kfoot">가장 반응 좋은 요일: <b>' + bestD.lab.split("<br>")[0] + "요일 " + per1k(bestD.v) + "</b> (" + bestD.k + "개)</p>" : '<p class="kfoot">요일마다 2개 이상 쌓이면 비교합니다.</p>') : EMPTY("측정된 게시물이 없습니다."));
+
+  $("s-hook").innerHTML = "<h3>캡션 첫 줄 분석</h3>" + '<p class="sub">' + poolSub + " · 요소가 있을 때와 없을 때 평균 반응 비교 · 양쪽 2개 이상일 때만 판정</p>" + hookTable(pool);
+
+  // 24시간 이후에도 자란 게시물 (같은 게시물을 계속 수집한 값)
+  const grow = measured.filter((p) => p.wk >= w4 && p.wk <= sel && p.last).map((p) => ({ p, dL: p.last.likes - p.likes, dC: p.last.comments - p.comments, dV: (p.last.views || 0) - (p.views || 0), h: p.last.hours }))
+    .filter((g) => g.dL > 0 || g.dV > 0 || g.dC > 0).sort((a, b) => b.dL - a.dL || b.dV - a.dV);
+  $("s-grow").innerHTML = "<h3>24시간 뒤에도 자란 게시물</h3>" + '<p class="sub">최근 4주 · 24시간 값 → 가장 최근 수집 값 · 오래 읽히는 소재 찾기</p>' +
+    (grow.length ? '<ol class="rank sm">' + grow.slice(0, 6).map((g, i) => '<li><span class="no">' + String(i + 1).padStart(2, "0") + '</span><div class="body"><a href="' + esc(g.p.url) + '" target="_blank" rel="noopener">' + ttl(g.p.cap) + '</a><div class="meta">' + md(g.p.date) + " · 24시간 좋아요 " + n(g.p.likes) + " → 게시 후 약 " + Math.round(g.h / 24) + "일 " + n(g.p.last.likes) + "</div></div>" +
+      '<b class="val">' + sg(g.dL) + "<small>좋아요" + (g.dV ? " · 조회 " + sg(g.dV, man) : "") + (g.dC ? " · 댓글 " + sg(g.dC) : "") + "</small></b></li>").join("") + "</ol>" +
+      '<p class="kfoot">24시간 이후 좋아요가 가장 많이 늘어난 게시물이 위 · ' + grow.length + "개가 계속 자람</p>"
+      : EMPTY("24시간 측정 뒤 다음 수집 값이 쌓이면 표시합니다(게시 후 2~3일부터)."));
+
+  // 주별 흐름 (최근 8주) + 팔로워 추이
+  const W8 = Array.from({ length: 8 }, (_, i) => stats(add(sel, -7 * (7 - i))));
+  const mk = (f) => W8.map((w) => ({ lab: md(w.ws), v: f(w), on: w.ws === sel, tip: label(w.ws) + " (" + md(w.ws) + "–" + md(w.end) + ")" }));
+  const nW = W8.filter(has).length;
+  $("s-trend").innerHTML = "<h3>흐름</h3>" + '<p class="sub">최근 8주 · 진한 막대 = 보고 있는 주 · 막대를 누르면 숫자' + (nW < 2 ? " · 주가 쌓일수록 막대가 늘어납니다" : "") + "</p>" +
+    '<div class="sm4"><div><div class="kh">평균 반응 (1천 명당)</div>' + cols(mk((w) => w.er), per1k) + "</div>" +
+    '<div><div class="kh">하루 평균 게시물</div>' + cols(mk((w) => w.ppd), (x) => x.toFixed(1) + "개") + "</div>" +
+    '<div><div class="kh">릴스 평균 조회수</div>' + cols(mk((w) => w.rv), man) + "</div>" +
+    '<div><div class="kh">게시물당 평균 댓글</div>' + cols(mk((w) => w.cm), (x) => x.toFixed(1) + "개") + "</div></div>" +
+    '<div class="kh" style="margin-top:20px">팔로워 (최근 35일)</div>' + folLine(end < today ? end : today);
+
+  const todos = note.todos || [];
+  $("s-todo").innerHTML = "<h3>다음 주 할 일</h3>" + (todos.length ? '<ol class="todo">' + todos.map((t) => '<li><div class="tag">' + esc(t.tag) + '</div><div class="t">' + esc(t.t) + '</div><div class="r">' + esc(t.r) + "</div></li>").join("") + "</ol>" : EMPTY("주가 끝난 뒤 월요일에 작성됩니다."));
+  $("s-all").innerHTML = "<details><summary>게시물 전체 표 보기 (" + wk.length + "개)</summary><div class=\"tw\"><table><tr><th>게시일</th><th>포맷</th><th>캡션</th><th>좋아요</th><th>댓글</th><th>조회</th><th>반응<br><small>1,000명당</small></th><th>측정</th></tr>" +
+    [...wk].sort((a, b) => (a.date < b.date ? 1 : -1)).map((p) => "<tr><td>" + md(p.date) + "</td><td>" + (p.reel ? "릴스" : "피드") + '</td><td><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.cap.slice(0, 32)) + '…</a></td><td class="num">' + n(p.likes) + '</td><td class="num">' + n(p.comments) + '</td><td class="num">' + (p.views ? n(p.views) : "—") + '</td><td class="num">' + per1k(er(p)) + "</td><td>" + (p.temp ? "임시값" : "약 " + Math.round(p.hours) + "시간") + "</td></tr>").join("") + "</table></div></details>";
 }
-document.getElementById("pm").onclick = () => { const [y, m] = view.split("-").map(Number); view = ymd(new Date(Date.UTC(y, m - 2, 1))).slice(0, 7); cal(); };
-document.getElementById("nm").onclick = () => { const [y, m] = view.split("-").map(Number); view = ymd(new Date(Date.UTC(y, m, 1))).slice(0, 7); cal(); };
-document.getElementById("pw").onclick = () => { sel = add(sel, -7); render(); };
-document.getElementById("nw").onclick = () => { sel = add(sel, 7); render(); };
-document.getElementById("tw").onclick = () => { sel = monday(today); render(); };
-document.getElementById("built").textContent = new Date(D.built).toLocaleString("ko-KR");
+$("pm").onclick = () => { const [y, m] = view.split("-").map(Number); view = ymd(new Date(Date.UTC(y, m - 2, 1))).slice(0, 7); cal(); };
+$("nm").onclick = () => { const [y, m] = view.split("-").map(Number); view = ymd(new Date(Date.UTC(y, m, 1))).slice(0, 7); cal(); };
+$("pw").onclick = () => { sel = add(sel, -7); render(); };
+$("nw").onclick = () => { sel = add(sel, 7); render(); };
+$("tw").onclick = () => { sel = monday(today); render(); };
+$("built").textContent = new Date(D.built).toLocaleString("ko-KR");
 render();
 </script></body></html>
